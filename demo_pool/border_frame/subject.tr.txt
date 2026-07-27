@@ -1,0 +1,25 @@
+Odev adi         : border_frame
+Beklenen dosyalar: *.c
+Izin verilen fonk: write
+--------------------------------------------------------------------------------
+
+Genislik ve yukseklik olarak iki pozitif tam sayi alan ve bu boyutlarda '*'
+karakterinden olusan dikdortgen bir cerceve yazdiran bir program yaziniz.
+
+Ilk ve son satir tamamen '*' karakterinden olusur. Diger her satir '*' ile
+baslar, '*' ile biter ve arasi bosluktur. Her satir bir alt satirla biter.
+
+Parametreler eksikse ya da tam olarak iki pozitif tam sayi degilse, program
+sadece bir alt satir yazdirir ve baska hicbir sey yapmaz.
+
+Ornekler:
+
+$> ./border_frame 4 3 | cat -e
+****$
+*  *$
+****$
+$> ./border_frame 5 2 | cat -e
+*****$
+*****$
+$> ./border_frame | cat -e
+$

@@ -1,0 +1,17 @@
+Assignment name  : digit_sum
+Expected files   : digit_sum.c
+Allowed functions: write
+--------------------------------------------------------------------------------
+
+Write a program that takes one positive integer as its first argument and
+prints the sum of its decimal digits, followed by a newline.
+
+If the argument is missing, or is not made only of decimal digits, the
+program prints a newline and does nothing else.
+
+Examples:
+
+$> ./digit_sum 12345 | cat -e
+15$
+$> ./digit_sum | cat -e
+$

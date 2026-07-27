@@ -1,0 +1,23 @@
+Assignment name  : temp_convert
+Expected files   : temp_convert.c
+Allowed functions: None
+--------------------------------------------------------------------------------
+
+Write a function that converts a temperature between Celsius and Fahrenheit.
+
+Your function must be declared as follows:
+
+double	temp_convert(t_temp t);
+
+The t_temp structure is available inside the "t_temp.h" file attached to
+this assignment. We will use our own "t_temp.h" for grading.
+
+typedef struct s_temp
+{
+	double	value;
+	char	unit;   // 'C' for Celsius, 'F' for Fahrenheit
+}	t_temp;
+
+When unit is 'C', convert the value from Celsius to Fahrenheit. When unit is
+'F', convert the value from Fahrenheit to Celsius. The return value is a
+double.

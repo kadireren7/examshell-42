@@ -1,0 +1,18 @@
+Odev adi         : digit_sum
+Beklenen dosyalar: digit_sum.c
+Izin verilen fonk: write
+--------------------------------------------------------------------------------
+
+Ilk parametre olarak verilen pozitif bir tam sayinin, 10 tabaninda yazilan
+basamaklarinin toplamini hesaplayip bir alt satirla birlikte yazdiran bir
+program yaziniz.
+
+Parametre eksikse ya da yalnizca rakamlardan olusmuyorsa, program sadece bir
+alt satir yazdirir ve baska hicbir sey yapmaz.
+
+Ornekler:
+
+$> ./digit_sum 12345 | cat -e
+15$
+$> ./digit_sum | cat -e
+$

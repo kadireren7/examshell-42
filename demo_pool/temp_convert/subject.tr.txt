@@ -1,0 +1,23 @@
+Odev adi         : temp_convert
+Beklenen dosyalar: temp_convert.c
+Izin verilen fonk: None
+--------------------------------------------------------------------------------
+
+Bir sicakligi Celsius ile Fahrenheit arasinda donusturen bir fonksiyon
+yaziniz.
+
+Fonksiyonunuz su sekilde tanimlanmalidir:
+
+double	temp_convert(t_temp t);
+
+t_temp yapisi bu odeve eklenmis olan "t_temp.h" dosyasinda tanimlidir.
+Degerlendirme sirasinda kendi "t_temp.h" dosyamiz kullanilacaktir.
+
+typedef struct s_temp
+{
+	double	value;
+	char	unit;   // 'C' Celsius, 'F' Fahrenheit icin
+}	t_temp;
+
+unit 'C' oldugunda deger Celsius'tan Fahrenheit'a, 'F' oldugunda
+Fahrenheit'tan Celsius'a donusturulur. Donus degeri bir double'dir.

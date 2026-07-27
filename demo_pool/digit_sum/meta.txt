@@ -1,0 +1,7 @@
+level=0
+difficulty=1
+type=program
+files=digit_sum.c
+allowed=write
+syms=write
+given=

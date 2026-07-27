@@ -1,0 +1,26 @@
+Assignment name  : border_frame
+Expected files   : *.c
+Allowed functions: write
+--------------------------------------------------------------------------------
+
+Write a program that takes two positive integers, width and height, and
+prints a rectangular frame of those dimensions made of the '*' character.
+
+The first and last row are made entirely of '*'. Every other row starts and
+ends with '*' and has ' ' (space) everywhere in between. Each row ends with
+a newline.
+
+If the arguments are missing, or are not exactly two positive integers, the
+program prints a newline and does nothing else.
+
+Examples:
+
+$> ./border_frame 4 3 | cat -e
+****$
+*  *$
+****$
+$> ./border_frame 5 2 | cat -e
+*****$
+*****$
+$> ./border_frame | cat -e
+$

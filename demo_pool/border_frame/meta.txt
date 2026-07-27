@@ -1,0 +1,7 @@
+level=0
+difficulty=2
+type=program
+files=*.c
+allowed=write
+syms=write
+given=

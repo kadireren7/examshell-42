@@ -1,0 +1,7 @@
+level=1
+difficulty=1
+type=function
+files=temp_convert.c
+allowed=None
+syms=
+given=t_temp.h
