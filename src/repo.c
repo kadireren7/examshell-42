@@ -1,15 +1,3 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   repo.c                                             :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: kaaltint                                    +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/07/16 01:25:55 by kaaltint          #+#    #+#             */
-/*   Updated: 2026/07/16 02:20:17 by kaaltint         ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
-
 #include "examshell.h"
 #include <stdio.h>
 #include <stdlib.h>
@@ -28,7 +16,7 @@
 **   exam/                      the subject and the traces
 **
 ** grademe never looks at the working copy, only at what actually reached
-** the server, so forgetting to commit or push fails you exactly like at 42.
+** the server, so forgetting to commit or push leaves nothing to grade.
 **
 ** The workspace is deliberately created away from this checkout: an exam
 ** must never drop its repositories inside the examshell sources.
@@ -138,7 +126,7 @@ int	repo_plan(t_session *s)
 		snprintf(s->workspace, sizeof(s->workspace), "%s/%s_%s", base,
 			s->exam->id, stamp);
 	else
-		snprintf(s->workspace, sizeof(s->workspace), "%s/42_exam/%s_%s",
+		snprintf(s->workspace, sizeof(s->workspace), "%s/exam_workspace/%s_%s",
 			home_dir(), s->exam->id, stamp);
 	if (inside_checkout(s->workspace))
 	{
@@ -189,7 +177,7 @@ int	repo_setup(t_session *s)
 	}
 	{
 		char	*n[] = {"git", "config", "user.name", "student", NULL};
-		char	*m[] = {"git", "config", "user.email", "student@42.fr", NULL};
+		char	*m[] = {"git", "config", "user.email", "student@localhost", NULL};
 		char	*b[] = {"git", "checkout", "--quiet", "-B", "master", NULL};
 		char	*r[] = {"git", "config", "branch.master.remote", "origin",
 			NULL};

@@ -1,16 +1,4 @@
-# **************************************************************************** #
-#                                                                              #
-#                                                         :::      ::::::::    #
-#    Makefile                                           :+:      :+:    :+:    #
-#                                                     +:+ +:+         +:+      #
-#    By: kaaltint                                    +#+  +:+       +#+         #
-#                                                 +#+#+#+#+#+   +#+            #
-#    Created: 2026/07/16 01:32:56 by kaaltint          #+#    #+#              #
-#    Updated: 2026/07/16 06:19:47 by kaaltint         ###   ########.fr        #
-#                                                                              #
-# **************************************************************************** #
-
-NAME		:= 42-examshell
+NAME		:= examshell
 ROOT		:= $(abspath $(dir $(lastword $(MAKEFILE_LIST))))
 
 CC			:= cc
@@ -33,8 +21,6 @@ OBJS		:= $(SRCS:$(SRCDIR)/%.c=$(OBJDIR)/%.o)
 DEPS		:= $(OBJS:.o=.d)
 
 PREFIX		?= $(HOME)/.local
-LEGACY_NAME	:= examshell
-
 all: $(NAME)
 
 $(NAME): $(OBJS)
@@ -48,18 +34,11 @@ $(OBJDIR)/%.o: $(SRCDIR)/%.c
 
 -include $(DEPS)
 
-# Use a distinct command name to avoid colliding with similarly named tools.
 install: $(NAME)
 	@mkdir -p $(PREFIX)/bin
 	@printf '#!/bin/sh\nEXAMSHELL_ROOT="%s" exec "%s/%s" "$$@"\n' \
 		"$(ROOT)" "$(ROOT)" "$(NAME)" > $(PREFIX)/bin/$(NAME)
 	@chmod +x $(PREFIX)/bin/$(NAME)
-	@if [ -f "$(PREFIX)/bin/$(LEGACY_NAME)" ] \
-		&& grep -q '^EXAMSHELL_ROOT=' "$(PREFIX)/bin/$(LEGACY_NAME)"; then \
-		rm -f "$(PREFIX)/bin/$(LEGACY_NAME)"; \
-		printf "  \033[33mremoved\033[0m   old simulator launcher %s\n" \
-			"$(PREFIX)/bin/$(LEGACY_NAME)"; \
-	fi
 	@printf "  \033[32minstalled\033[0m $(PREFIX)/bin/$(NAME)\n"
 	@case ":$$PATH:" in *":$(PREFIX)/bin:"*) ;; *) \
 		printf "  \033[33mnote\033[0m      add %s to your PATH\n" \

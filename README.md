@@ -1,315 +1,206 @@
 # ExamShell
 
-ExamShell is a terminal-based C exam engine with Git-based submissions,
-isolated workspaces, and automated grading.
+ExamShell, C alıştırmalarını gerçek bir Git teslim akışı içinde çözdüren
+terminal tabanlı bir sınav motorudur. Soruyu seçer, çalışma alanını hazırlar,
+yalnızca uzak depoya gönderilmiş commit'i değerlendirir ve sonucu ayrıntılı
+bir iz kaydına dönüştürür.
 
-> ExamShell is an independent project by **kaaltint (Kadir Eren Altintas)**.
-> It was not prepared, supported, or endorsed by 42 Network, 42 Türkiye, or
-> 42 İstanbul and is not affiliated with them.
->
-> This repository contains only the author's original simulator engine and
-> original `demo_pool/` content.
+Depoyla birlikte gelen `demo_pool/` üç özgün örnek içerir. Bu küçük havuz,
+motorun baştan sona denenmesi içindir; uzun sınav planları için kendi soru
+havuzunuzu eklemeniz gerekir.
 
-## Current scope
+## Neler sunuyor?
 
-The simulator engine is functional, but this repository is not distributed
-with a complete, ready-to-use exam question library. The bundled `demo_pool/`
-contains only three original exercises, so only the `demo` mode has enough
-questions to run out of the box.
+- Süreli ve seviyeli sınav oturumları
+- Yakın zamanda sorulanları gözeten soru seçimi
+- Yerel bir bare Git deposu üzerinden gerçek commit ve push akışı
+- `-Wall -Wextra -Werror` ile derleme
+- Dosya, sembol ve izin verilen include kontrolleri
+- Referans programla bayt düzeyinde çıktı karşılaştırması
+- Çökme ve zaman aşımı denetimi
+- Beklenen cevabı göstermeyen kalıcı değerlendirme kayıtları
+- Kaynak dosyaları değerlendirme öncesinde yedekleyip sonrasında geri yükleme
+- Soru havuzunun tamamını aynı teslim hattından geçiren self-test modu
 
-The `exam00`, `exam01`, `exam02`, and `final` modes require a larger exercise
-pool with enough questions at the levels used by their exam plans. If one of
-these modes reports that the exercise pool is too small, add your own exercise
-directories and point `EXAMSHELL_POOL` at their parent directory:
+## Gereksinimler
 
-```sh
-EXAMSHELL_POOL=/path/to/your/exercise-pool 42-examshell exam00
-```
+POSIX uyumlu bir sistemde `cc`, `make`, `git` ve binutils paketindeki `nm`
+komutlarının erişilebilir olması yeterlidir.
 
-Each exercise must provide the metadata, subject, reference implementation,
-and test inputs or harness described in
-[Bring your own exercise pool](#bring-your-own-exercise-pool). Users are
-responsible for creating or obtaining content they have the right to use;
-this project does not download or include an external question pool.
-
-## What it does
-
-- Runs timed exams with multiple questions drawn from an exercise pool
-- Serves each question by level and difficulty, avoiding recent repeats
-- Accepts submissions only through a real Git push to a local bare repository
-- Compiles with `-Wall -Wextra -Werror`, then checks required files, allowed
-  functions, and allowed headers before running a single test
-- Compares submission output against a freshly built reference implementation,
-  byte for byte, on every test case
-- Writes a full trace of every attempt, without ever printing the expected
-  output
-- Automatically backs up and restores source files around grading, so a
-  submission can never leave the working copy worse than it found it
-- Ships a self-test mode that sits every exercise in the pool as its own
-  student, using the same Git and grading path a real session uses
-
-## Engine and exercise pool are separate
-
-The exercise pool is data, not code. Every exercise is a directory with a
-subject, a reference implementation, and a small `meta.txt` describing it;
-the engine (`src/`, `include/`) knows how to find, parse, and grade against
-that directory, and nothing in the engine names a specific exercise.
-
-This repository ships `demo_pool/`, three small original exercises that
-exist to demonstrate the engine end to end (a fixed-file program, a
-wildcard-file program, and a function exercise with a provided header). It
-is not a full exam pool — see [Bring your own exercise pool](#bring-your-own-exercise-pool)
-to point ExamShell at a larger one.
-
-## Requirements
-
-- A POSIX-compatible system
-- A C compiler available as `cc`
-- `make`
-- `git`
-- `nm` from binutils
-
-## Installation
+## Kurulum
 
 ```sh
 git clone https://github.com/kadireren7/examshell.git
 cd examshell
+make
 make install
 ```
 
-`make install` builds the project and installs the `42-examshell` launcher in
-`~/.local/bin`. The name is intentionally distinct so it never collides with
-any similarly-named tool. This installation step is required before first
-use.
-
-If `~/.local/bin` is not already in your `PATH`, add it to your shell
-configuration:
+Kurulum, `examshell` komutunu varsayılan olarak `~/.local/bin` altına koyar.
+Bu dizin `PATH` içinde değilse kabuk ayarınıza ekleyin:
 
 ```sh
 export PATH="$HOME/.local/bin:$PATH"
 ```
 
-Then start ExamShell from anywhere:
-
-```sh
-42-examshell
-```
-
-Keep the cloned repository in place after installation because the launcher
-uses its bundled `demo_pool/` by default. The installation can be removed
-with:
+Projeyi kaldırmak için:
 
 ```sh
 make uninstall
 ```
 
-## Usage
+## Hızlı başlangıç
 
-Start the interactive exam menu:
-
-```sh
-42-examshell
-```
-
-Start a specific exam directly:
+Etkileşimli menüyü açın:
 
 ```sh
-42-examshell demo      # 3 questions, fits the bundled demo_pool
-42-examshell exam00    # 10 questions — needs a larger pool, see below
-42-examshell exam01
-42-examshell exam02
-42-examshell final
+examshell
 ```
 
-The menu also accepts the exam number or exam identifier. Enter `q`, `quit`,
-or `exit` to close it.
-
-## Exam modes
-
-| Exam | Questions | Duration | Difficulty | Passing score |
-|---|---:|---:|---|---:|
-| Demo Exam | 3 | 30 minutes | Introductory | 30/100 |
-| Exam 00 | 10 | 4 hours | Introductory | 30/100 |
-| Exam 01 | 10 | 4 hours | Intermediate | 30/100 |
-| Exam 02 | 10 | 4 hours | Advanced | 30/100 |
-| Final Exam | 14 | 8 hours | Full pool | 30/100 |
-
-`demo` is sized to exactly what `demo_pool/` ships and works out of the box.
-`exam00` through `final` assume a fuller pool spanning six difficulty levels;
-against `demo_pool/` alone they will report that the exercise pool is too
-small, which is expected — point `EXAMSHELL_POOL` at a larger pool to use
-them.
-
-A failed submission does not remove points; the same question remains active
-until it passes or the exam ends. Every exam always begins at Level 0, and
-question selection stays within the level defined by the exam plan.
-
-## Bring your own exercise pool
-
-By default ExamShell reads exercises from `demo_pool/` inside the checkout.
-To use a different pool, point `EXAMSHELL_POOL` at its directory:
+Paketli örneklerle doğrudan kısa bir oturum başlatın:
 
 ```sh
-EXAMSHELL_POOL=~/my-exercise-pool 42-examshell exam00
+examshell demo
 ```
 
-ExamShell scans that directory recursively; any directory containing both
-`meta.txt` and `ref.c` is loaded as one exercise (organize them however you
-like — by level, by topic, or flat). `meta.txt` is plain `key=value` lines:
+Diğer planlar daha geniş bir havuz bekler:
 
-```
-level=0                 # 0-5, the exam plan's difficulty tier
-difficulty=1            # 1-4, rank inside that level
-type=program            # program (turns in a main) or function (turns in
-                         #   a function, linked against the exercise's own
-                         #   harness.c)
-files=digit_sum.c        # expected file name(s), or *.c for "any file"
-allowed=write             # shown to the student, verbatim
-syms=write               # libc symbols the linker may resolve
-given=                   # headers provided from a given/ subdirectory
+```sh
+examshell exam00
+examshell exam01
+examshell exam02
+examshell final
 ```
 
-Alongside `meta.txt` and `ref.c`, an exercise directory holds `subject.en.txt`
-(and optionally `subject.tr.txt`), `args.txt` for program exercises (one test
-case per line, in shell-like argv syntax) or `harness.c` for function
-exercises, and a `given/` subdirectory for any headers the exam provides.
+| Plan | Soru | Süre | Geçme puanı |
+|---|---:|---:|---:|
+| `demo` | 3 | 30 dakika | 30/100 |
+| `exam00` | 10 | 4 saat | 30/100 |
+| `exam01` | 10 | 4 saat | 30/100 |
+| `exam02` | 10 | 4 saat | 30/100 |
+| `final` | 14 | 8 saat | 30/100 |
 
-## Workspace and submission flow
+Her oturum ilk seviyeden başlar. Başarısız deneme puan düşürmez; soru
+geçilene veya süre bitene kadar etkin kalır.
 
-Each session creates a timestamped workspace under `~/42_exam` by default:
+## Teslim akışı
+
+Oturumlar varsayılan olarak `~/exam_workspace` altında oluşturulur:
 
 ```text
-~/42_exam/exam00_YYYYMMDD_HHMMSS/
-├── rendu/                    # your working Git repository
-├── exam/
-│   ├── subject.txt           # English subject
-│   ├── subject.tr.txt        # Turkish subject
-│   ├── examples.txt          # optional examples
-│   └── traces/               # grading reports
-└── github/<login>/rendu.git  # local exam server
+exam_workspace/
+└── exam00_YYYYMMDD_HHMMSS/
+    ├── rendu/                 çalışma Git deposu
+    ├── exam/                  konu metinleri ve değerlendirme kayıtları
+    └── github/<kullanıcı>/    yerel sınav sunucusu
 ```
 
-Set `EXAMSHELL_HOME` to store sessions elsewhere.
-
-Write the requested files in `rendu/`, then commit and push them:
+Konumu değiştirmek için `EXAMSHELL_HOME` kullanabilirsiniz. Cevabınızı
+`rendu/` içinde hazırlayıp commit'leyin ve gönderin:
 
 ```sh
-cd ~/42_exam/exam00_*/rendu
 git add .
 git commit -m "solve exercise"
 git push
 ```
 
-Return to ExamShell and run:
+Ardından sınav kabuğunda `grademe` yazın. Motor yalnızca sunucuya ulaşmış son
+commit'i okur; commit edilmemiş veya gönderilmemiş değişiklikler değerlendirme
+dışında kalır.
 
-```text
-grademe
-```
+Oturum içindeki komutlar:
 
-Only the commit currently pushed to the exam server is graded. Uncommitted or
-unpushed changes are intentionally ignored.
-
-## Exam commands
-
-| Command | Description |
+| Komut | İşlev |
 |---|---|
-| `grademe` | Grades the latest pushed commit |
-| `logs` | Displays the grading history for the current question |
-| `history` | Alias for `logs` |
-| `finish` | Ends the exam and prints the final result |
+| `grademe` | Gönderilmiş son commit'i değerlendirir |
+| `logs` | Etkin sorunun deneme kayıtlarını gösterir |
+| `history` | `logs` için kısa yol |
+| `finish` | Oturumu bitirip sonucu gösterir |
 
-## Grading rules
+## Kendi soru havuzunuzu kullanma
 
-A submission passes only when every check succeeds:
-
-1. The expected files exist in the pushed commit.
-2. The submitted source compiles with `-Wall -Wextra -Werror`.
-3. The code uses only the functions allowed by the subject.
-4. Included system headers match the permitted functions and types.
-5. Every test finishes without a crash or timeout.
-6. The produced output matches the reference output byte for byte.
-
-Submitted files may be placed at the repository root or in nested
-directories, but their names must match the subject exactly. When a subject
-provides a header, ExamShell installs its own copy before compiling.
-
-The grader reports each executed case and shows the submission's output when
-a case fails. Expected output remains hidden. Every attempt is also saved in
-the session's `exam/traces/` directory.
-
-Before grading, ExamShell backs up all `.c` and `.h` files in the working copy.
-If grading changes, removes, or truncates one of them, the original file is
-restored automatically.
-
-## Project structure
-
-```text
-.
-├── include/examshell.h       # shared declarations and data structures
-├── src/                      # simulator implementation
-├── demo_pool/                # three original demo exercises
-├── Makefile                  # build and installation targets
-└── LICENSE                   # license terms
-```
-
-The main modules are separated by responsibility:
-
-- `session.c` selects questions and controls exam progress.
-- `repo.c` creates the local server and manages pushed submissions.
-- `moulinette.c` compiles, validates, executes, and compares answers.
-- `pool.c` finds and parses exercise directories into the in-memory pool.
-- `shell.c` handles exam commands.
-- `ui.c` renders terminal output.
-- `selftest.c` verifies the complete grading pipeline against demo_pool/.
-
-## Adding an exercise
-
-Create a directory anywhere under the pool root (`demo_pool/` in this
-checkout, or wherever `EXAMSHELL_POOL` points) and add:
-
-1. `meta.txt` describing the exercise (see above).
-2. `subject.en.txt`, and optionally `subject.tr.txt`.
-3. `ref.c` for the reference implementation.
-4. `args.txt` for program exercises, or `harness.c` for function exercises.
-5. A `given/` subdirectory for any headers the exercise provides.
-
-An exercise without `meta.txt` and `ref.c` is not picked up by the scan.
-
-## Self-test
-
-Run the complete test suite against the loaded pool:
+Motor varsayılan olarak `demo_pool/` dizinini tarar. Başka bir havuz seçmek
+için:
 
 ```sh
-42-examshell --selftest
+EXAMSHELL_POOL=/path/to/pool examshell exam00
 ```
 
-Run only one level:
+İçinde `meta.txt` ve `ref.c` bulunan her dizin bir soru sayılır. Örnek yapı:
+
+```text
+my_exercise/
+├── meta.txt
+├── subject.en.txt
+├── subject.tr.txt
+├── ref.c
+├── args.txt
+└── given/
+```
+
+Program soruları test argümanlarını `args.txt` içinde tutar. Fonksiyon
+sorularında bunun yerine `harness.c` kullanılır. `subject.tr.txt` isteğe
+bağlıdır; `given/` ise sınav tarafından sağlanacak dosyalar içindir.
+
+`meta.txt` basit `anahtar=değer` satırlarından oluşur:
+
+```ini
+level=0
+difficulty=1
+type=program
+files=digit_sum.c
+allowed=write
+syms=write
+given=
+```
+
+- `level`: plan içindeki seviye, `0` ile `5` arası
+- `difficulty`: aynı seviyedeki zorluk sırası, `1` ile `4` arası
+- `type`: `program` veya `function`
+- `files`: beklenen dosya adları; joker olarak `*.c` kullanılabilir
+- `allowed`: öğrenciye gösterilen izinli fonksiyon metni
+- `syms`: bağlayıcının çözmesine izin verilen harici semboller
+- `given`: `given/` içinden çalışma alanına taşınacak dosyalar
+
+İçeriklerin kullanım ve dağıtım hakkı havuzu sağlayan kişiye aittir. Motor
+harici soru indirmez.
+
+## Değerlendirme
+
+Bir teslimin geçmesi için beklenen dosyaların bulunması, derlemenin hatasız
+tamamlanması, yalnızca izinli sembol ve include'ların kullanılması, tüm test
+işlemlerinin süresinde bitmesi ve üretilen çıktının referansla birebir eşleşmesi
+gerekir.
+
+Kaynaklar depo kökünde veya alt dizinlerde olabilir; dosya adları soruda
+istenen adlarla eşleşmelidir. Başarısız durumda öğrenci çıktısı ve ilk farkın
+konumu kayda girer, beklenen çıktı açıklanmaz.
+
+## Geliştirme ve doğrulama
 
 ```sh
-42-examshell --selftest 2
+make
+./examshell --selftest
+./examshell --selftest 2
 ```
 
-The self-test submits every reference answer through the same Git and
-grading path used by a normal session. It also verifies expected failures
-such as missing files, forbidden functions, compiler errors, and wrong
-output. Point `EXAMSHELL_POOL` at a larger pool before running it to exercise
-more than `demo_pool/`'s three exercises.
+İkinci self-test komutu yalnızca seçilen seviyeyi çalıştırır. Paketli havuz
+küçük olduğu için tüm sınav planlarını sınamak istediğinizde
+`EXAMSHELL_POOL` ile daha geniş bir havuz seçin.
 
-## Make targets
+Temel kaynak düzeni:
 
-| Target | Action |
-|---|---|
-| `make` | Builds `42-examshell` |
-| `make clean` | Removes object files |
-| `make fclean` | Removes object files and the executable |
-| `make re` | Performs a clean rebuild |
-| `make install` | Installs the user launcher |
-| `make uninstall` | Removes the user launcher |
+```text
+include/examshell.h   ortak veri yapıları ve bildirimler
+src/pool.c            soru havuzunu tarama ve ayrıştırma
+src/session.c         soru seçimi ve oturum durumu
+src/repo.c            çalışma deposu ve teslim sunucusu
+src/moulinette.c      derleme, denetim ve karşılaştırma
+src/shell.c           oturum komutları
+src/ui.c              terminal arayüzü
+src/selftest.c        uçtan uca doğrulama
+```
 
-## Author
+## Lisans
 
-Created and maintained by **kaaltint**.
-
-## License
-
-MIT — see [LICENSE](LICENSE).
+MIT lisansı. Ayrıntılar için [LICENSE](LICENSE) dosyasına bakın.

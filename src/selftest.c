@@ -1,15 +1,3 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   selftest.c                                         :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: kaaltint                                    +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/07/16 01:25:58 by kaaltint          #+#    #+#             */
-/*   Updated: 2026/07/16 06:18:09 by kaaltint         ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
-
 #include "examshell.h"
 #include <stdio.h>
 #include <stdlib.h>
@@ -521,13 +509,13 @@ static void	source_guard(t_session *s, t_tally *t)
 
 	repo_reset(s);
 	snprintf(path, sizeof(path), "%s/keep_me.c", s->repo);
-	write_file(path, "int\tkeep_me(void)\n{\n\treturn (42);\n}\n");
+	write_file(path, "int\tkeep_me(void)\n{\n\treturn (7);\n}\n");
 	if (repo_backup_sources(s) != 0)
 		return ;
 	write_file(path, "");
 	restored = repo_restore_sources(s);
 	content = read_file(path);
-	if (restored == 1 && content && strstr(content, "return (42)"))
+	if (restored == 1 && content && strstr(content, "return (7)"))
 	{
 		printf("  " C_GREEN "%-4s" C_RESET " %-20s " C_GREY
 			"source restored" C_RESET "\n", "ok", "source safety guard");
