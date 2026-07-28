@@ -1,13 +1,14 @@
 # ExamShell
 
-ExamShell is a terminal-based exam engine for C programming exercises,
-written entirely in C. It opens an isolated exam workspace, hands out
-questions by difficulty, grades only the code actually pushed to a local
-Git server, and reports results without ever revealing the expected output.
+ExamShell is a terminal-based C exam engine with Git-based submissions,
+isolated workspaces, and automated grading.
 
 > ExamShell is an independent project by **kaaltint (Kadir Eren Altintas)**.
-> It is not an official product of, and is not affiliated with, sponsored
-> by, or endorsed by 42 Network, 42 Türkiye, or 42 İstanbul.
+> It was not prepared, supported, or endorsed by 42 Network, 42 Türkiye, or
+> 42 İstanbul and is not affiliated with them.
+>
+> This repository contains only the author's original simulator engine and
+> original `demo_pool/` content.
 
 ## What it does
 

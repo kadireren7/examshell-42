@@ -3,7 +3,7 @@
 /*                                                        :::      ::::::::   */
 /*   repo.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kaaltint@student.42istanbul.com.tr         +#+  +:+       +#+        */
+/*   By: kaaltint                                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/16 01:25:55 by kaaltint          #+#    #+#             */
 /*   Updated: 2026/07/16 02:20:17 by kaaltint         ###   ########.fr       */

@@ -3,7 +3,7 @@
 /*                                                        :::      ::::::::   */
 /*   pool.c                                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kaaltint@student.42istanbul.com.tr         +#+  +:+       +#+        */
+/*   By: kaaltint                                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/16 01:25:52 by kaaltint          #+#    #+#             */
 /*   Updated: 2026/07/28 00:00:00 by kaaltint         ###   ########.fr       */

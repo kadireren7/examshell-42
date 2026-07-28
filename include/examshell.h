@@ -3,7 +3,7 @@
 /*                                                        :::      ::::::::   */
 /*   examshell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kaaltint@student.42istanbul.com.tr         +#+  +:+       +#+        */
+/*   By: kaaltint                                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/16 01:26:34 by kaaltint          #+#    #+#             */
 /*   Updated: 2026/07/16 06:18:09 by kaaltint         ###   ########.fr       */

@@ -3,7 +3,7 @@
 /*                                                        :::      ::::::::   */
 /*   session.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kaaltint@student.42istanbul.com.tr         +#+  +:+       +#+        */
+/*   By: kaaltint                                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/16 01:26:00 by kaaltint          #+#    #+#             */
 /*   Updated: 2026/07/16 06:15:18 by kaaltint         ###   ########.fr       */
@@ -180,7 +180,7 @@ int	session_start(t_session *s, const t_exam *exam)
 /*
 ** Move to the next question and hand the student a clean repository. The
 ** previous assignment's files are wiped from the working copy and from the
-** remote, so every question starts from an empty rendu, like the real exam.
+** remote, so every question starts from an empty rendu.
 */
 void	session_next(t_session *s)
 {

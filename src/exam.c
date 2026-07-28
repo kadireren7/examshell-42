@@ -3,7 +3,7 @@
 /*                                                        :::      ::::::::   */
 /*   exam.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kaaltint@student.42istanbul.com.tr         +#+  +:+       +#+        */
+/*   By: kaaltint                                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/16 01:25:43 by kaaltint          #+#    #+#             */
 /*   Updated: 2026/07/16 06:15:18 by kaaltint         ###   ########.fr       */

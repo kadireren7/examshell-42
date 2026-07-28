@@ -3,7 +3,7 @@
 /*                                                        :::      ::::::::   */
 /*   ui.c                                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kaaltint@student.42istanbul.com.tr         +#+  +:+       +#+        */
+/*   By: kaaltint                                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/16 01:26:08 by kaaltint          #+#    #+#             */
 /*   Updated: 2026/07/16 02:30:24 by kaaltint         ###   ########.fr       */
@@ -48,7 +48,7 @@ void	ui_banner(void)
 	printf("  | _|\\ \\ / _` | '  \\    _\\__ \\ ' \\/ -_) | |\n");
 	printf("  |___/_\\_\\__,_|_|_|_|  (_)___/_||_\\___|_|_|\n");
 	printf(C_RESET);
-	printf(C_GREY "\n  42 Piscine exam simulator " C_RESET C_DIM "v" ES_VERSION
+	printf(C_GREY "\n  C exam simulator " C_RESET C_DIM "v" ES_VERSION
 		C_RESET "\n\n");
 }
 
@@ -158,9 +158,8 @@ void	ui_question(const t_session *s)
 /*
 ** The failure report. It shows every case that was run and which of them
 ** broke, plus the offending line of the submission's own output -- and never
-** the expected value. Knowing that "./rot_13 \"AkjhZ zLKIJz , 23y \"" is
-** wrong is a test result; being told what it should have printed would be
-** the answer.
+** the expected value. Showing that a submitted program's output is wrong is
+** a test result; revealing the expected output would disclose the answer.
 */
 static void	ui_test_log(const t_report *rep, const t_question *q)
 {

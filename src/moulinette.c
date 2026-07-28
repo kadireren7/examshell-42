@@ -3,7 +3,7 @@
 /*                                                        :::      ::::::::   */
 /*   moulinette.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kaaltint@student.42istanbul.com.tr         +#+  +:+       +#+        */
+/*   By: kaaltint                                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/16 01:25:50 by kaaltint          #+#    #+#             */
 /*   Updated: 2026/07/16 02:30:24 by kaaltint         ###   ########.fr       */

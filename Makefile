@@ -3,7 +3,7 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: kaaltint@student.42istanbul.com.tr         +#+  +:+       +#+         #
+#    By: kaaltint                                    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/07/16 01:32:56 by kaaltint          #+#    #+#              #
 #    Updated: 2026/07/16 06:19:47 by kaaltint         ###   ########.fr        #
@@ -14,9 +14,9 @@ NAME		:= 42-examshell
 ROOT		:= $(abspath $(dir $(lastword $(MAKEFILE_LIST))))
 
 CC			:= cc
-# Ask the active compiler which warning switches it supports. 42 machines use
-# clang while many Linux machines use GCC; GCC's format-truncation switch is
-# an error under clang when -Werror is active.
+# Ask the active compiler which warning switches it supports. Some systems use
+# clang while many Linux systems use GCC; GCC's format-truncation switch is an
+# error under clang when -Werror is active.
 cc-option	 = $(shell printf 'int main(void){return 0;}\n' | \
 	$(CC) $(1) -Werror -x c -c -o /dev/null - >/dev/null 2>&1 && \
 	printf '%s' '$(1)')
@@ -48,8 +48,7 @@ $(OBJDIR)/%.o: $(SRCDIR)/%.c
 
 -include $(DEPS)
 
-# Use a distinct command name: installing this simulator must never shadow
-# 42's real `examshell` command.
+# Use a distinct command name to avoid colliding with similarly named tools.
 install: $(NAME)
 	@mkdir -p $(PREFIX)/bin
 	@printf '#!/bin/sh\nEXAMSHELL_ROOT="%s" exec "%s/%s" "$$@"\n' \
