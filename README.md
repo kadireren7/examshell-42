@@ -10,6 +10,28 @@ isolated workspaces, and automated grading.
 > This repository contains only the author's original simulator engine and
 > original `demo_pool/` content.
 
+## Current scope
+
+The simulator engine is functional, but this repository is not distributed
+with a complete, ready-to-use exam question library. The bundled `demo_pool/`
+contains only three original exercises, so only the `demo` mode has enough
+questions to run out of the box.
+
+The `exam00`, `exam01`, `exam02`, and `final` modes require a larger exercise
+pool with enough questions at the levels used by their exam plans. If one of
+these modes reports that the exercise pool is too small, add your own exercise
+directories and point `EXAMSHELL_POOL` at their parent directory:
+
+```sh
+EXAMSHELL_POOL=/path/to/your/exercise-pool 42-examshell exam00
+```
+
+Each exercise must provide the metadata, subject, reference implementation,
+and test inputs or harness described in
+[Bring your own exercise pool](#bring-your-own-exercise-pool). Users are
+responsible for creating or obtaining content they have the right to use;
+this project does not download or include an external question pool.
+
 ## What it does
 
 - Runs timed exams with multiple questions drawn from an exercise pool
